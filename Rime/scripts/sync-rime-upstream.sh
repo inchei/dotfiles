@@ -2,12 +2,12 @@
 set -eu
 
 usage() {
-  echo "Usage: $0 [ice|kagiroi|mungyeong|clinic|all] [--apply]" >&2
+  echo "Usage: $0 [frost|kagiroi|mungyeong|clinic|all] [--apply]" >&2
   exit 2
 }
 
 scheme=${1:-all}
-case $scheme in ice|kagiroi|mungyeong|clinic|all) ;; *) usage ;; esac
+case $scheme in frost|kagiroi|mungyeong|clinic|all) ;; *) usage ;; esac
 mode=${2:-preview}
 case $mode in preview|--apply) ;; *) usage ;; esac
 [ "$#" -le 2 ] || usage
@@ -23,13 +23,11 @@ command -v curl >/dev/null && command -v tar >/dev/null && command -v git >/dev/
 owned() {
   case "$1:$2" in
     clinic:cn_anatomy.dict.yaml) ;;
-    ice:cn_dicts/*.dict.yaml|ice:en_dicts/*|ice:lua/*.lua|ice:lua/*.db|ice:lua/cold_word_drop/*.lua|ice:opencc/emoji.txt|ice:opencc/emoji.json|ice:opencc/others.txt|ice:rime_ice.schema.yaml|ice:rime_ice.dict.yaml|ice:double_pinyin.schema.yaml|ice:double_pinyin_flypy.schema.yaml|ice:melt_eng.schema.yaml|ice:melt_eng.dict.yaml|ice:radical_pinyin.schema.yaml|ice:radical_pinyin.dict.yaml|ice:symbols_v.yaml|ice:symbols_caps_v.yaml)
-      case "$2" in cn_dicts/cn_anatomy.dict.yaml|cn_dicts/cn_medicine_list_tiny.dict.yaml|cn_dicts/sogou.dict.yaml|en_dicts/cn_en.dict.yaml|lua/cn_en_spacer.lua|lua/local_*|lua/*/*/*|rime_ice.dict.yaml|opencc/others.txt) return 1 ;; esac
-      case "$2" in lua/*/*) case "$2" in lua/cold_word_drop/*.lua) ;; *) return 1 ;; esac ;; esac ;;
     kagiroi:kagiroi*.yaml|kagiroi:kagiroi.ico|kagiroi:lua/kagiroi/*|kagiroi:opencc/kagiroi_*)
       case "$2" in kagiroi.custom.yaml|kagiroi_custom_phrases.txt|kagiroi_pinyin.*|kagiroi_readings.*) return 1 ;; esac ;;
     mungyeong:mungyeong*.yaml|mungyeong:lua/mungyeong/*|mungyeong:opencc/mungyeong_*)
       case "$2" in mungyeong.custom.yaml|mungyeong_pinyin.*) return 1 ;; esac ;;
+    frost:cn_dicts/*.dict.yaml|frost:cn_dicts_cell/*.dict.yaml|frost:en_dicts/*.dict.yaml|frost:melt_eng.dict.yaml|frost:radical_pinyin.dict.yaml|frost:symbols_v.yaml|frost:opencc/emoji.json|frost:opencc/emoji.txt|frost:rime_frost.schema.yaml|frost:rime_frost_aux.dict.yaml|frost:zh-moqi.gram|frost:rime_frost_aux.schema.yaml|frost:melt_eng.schema.yaml|frost:radical_pinyin.schema.yaml|frost:melt_eng_algebra.yaml|frost:melt_eng_algebra_common.yaml|frost:radical_pinyin_algebra.yaml|frost:lua/aux_code/moqi_aux_code.txt|frost:lua/aux_lookup_filter.lua|frost:lua/calculator.lua|frost:lua/date_translator.lua|frost:lua/force_gc.lua|frost:lua/is_in_user_dict.lua|frost:lua/lunar.lua|frost:lua/number_translator.lua|frost:lua/pin_cand_filter.lua|frost:lua/reduce_english_filter.lua|frost:lua/select_character.lua|frost:lua/unicode.lua|frost:lua/v_filter.lua|frost:opencc/chinese_english.*|frost:opencc/martian.*|frost:opencc/moqi_chaifen.*|frost:opencc/moqi_chaifen_all.*) ;;
     *) return 1 ;;
   esac
   return 0
@@ -55,6 +53,9 @@ sync_one() {
     rel=${item#./}
     owned "$name" "$rel" || continue
     from="$source/$rel"
+    if [ "$name" = frost ]; then
+      case "$rel" in cn_dicts/*) rel=cn_dicts_frost/${rel#cn_dicts/} ;; esac
+    fi
     if [ "$name" = clinic ]; then
       to="$dest/cn_dicts/$rel"
       target="Rime/cn_dicts/$rel"
@@ -98,7 +99,7 @@ sync_one() {
   done < "$list"
 }
 
-case $scheme in ice|all) sync_one ice iDvel/rime-ice refs/heads/main ;; esac
+case $scheme in frost|all) sync_one frost gaboolic/rime-frost refs/heads/master ;; esac
 case $scheme in kagiroi|all) sync_one kagiroi rimeinn/rime-kagiroi refs/heads/main ;; esac
 case $scheme in mungyeong|all) sync_one mungyeong rimeinn/rime-mungyeong refs/heads/main ;; esac
 case $scheme in clinic|all) sync_one clinic Chengxcy/rime_clinic refs/heads/master ;; esac

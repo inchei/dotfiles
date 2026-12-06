@@ -7,7 +7,7 @@ customization:
 patch:
   "menu/page_size": 5
   schema_list:
-    - {schema: rime_ice}
+    - {schema: rime_frost}
     - {schema: mungyeong}
     - {schema: kagiroi}
 
@@ -80,7 +80,7 @@ patch:
     - { when: always, accept: ISO_Left_Tab, select: .next }
     - { when: always, accept: Shift+Tab, select: .next }
     - { when: always, accept: Control+Shift+J, select: kagiroi }
-    - { when: always, accept: Control+Shift+I, select: rime_ice }
+    - { when: always, accept: Control+Shift+I, select: rime_frost }
     - { when: always, accept: Control+Shift+K, select: mungyeong }
 
     # paging_with_minus_equal: 翻页：- =
