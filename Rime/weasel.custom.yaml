@@ -1,5 +1,8 @@
 # weasel.custom.yaml
 patch:
+  # 小狼毫按前台程序设置初始状态；旧版 Weasel 要求进程名全小写。
+  app_options/windowsterminal.exe:
+    ascii_mode: true
   style/+:
     label_format: "%s"
     inline_preedit: true
