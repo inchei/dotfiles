@@ -457,8 +457,8 @@ key_binder:
     - {accept: "Control+Shift+1", select: .next, when: always}
     - {accept: "Control+Shift+n", select: japanese, when: always}
     - {accept: "Control+Shift+N", select: japanese, when: always}
-    - {accept: "Control+Shift+k", select: mungyeong, when: always}
-    - {accept: "Control+Shift+K", select: mungyeong, when: always}
+    - {accept: "Control+Shift+k", select: korean, when: always}
+    - {accept: "Control+Shift+K", select: korean, when: always}
     - {accept: "Control+Shift+v", select: vietnamese, when: always}
     - {accept: "Control+Shift+V", select: vietnamese, when: always}
     - {accept: "Control+Shift+j", select: double_jyutping_extra, when: always}

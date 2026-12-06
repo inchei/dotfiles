@@ -116,9 +116,6 @@ function Top.fini(env)
 end
 
 function Top.func(input, seg, env)
-    if seg:has_tag("pinyin_lookup") then
-        return
-    end
     if env.tag ~= "" and not seg:has_tag(env.tag) then
         return
     end

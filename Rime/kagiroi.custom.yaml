@@ -1,0 +1,29 @@
+patch:
+  "schema/dependencies/+":
+    - kagiroi_pinyin
+    - kagiroi_readings
+  "engine/processors":
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - lua_processor@*local_kagiroi_kana_speller
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  "engine/translators":
+    - punct_translator
+    - reverse_lookup_translator@pinyin_lookup
+    - table_translator@custom_phrase
+    - lua_translator@*local_kagiroi_translator
+  "recognizer/patterns/pinyin_lookup": "^P[a-z']*$"
+  "kagiroi_readings/dictionary": kagiroi_readings
+  pinyin_lookup:
+    dictionary: kagiroi_pinyin
+    target: kagiroi_readings
+    prefix: P
+    tag: pinyin_lookup
+    tips: "〔拼音→日语读音〕"
+    preedit_format:
+      - xform/^P//

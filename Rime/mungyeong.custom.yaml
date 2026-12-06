@@ -1,0 +1,27 @@
+patch:
+  # Upstream lists mungyeong_reverse, which is not shipped in its recipe.
+  "schema/dependencies":
+    - mungyeong_dubeolsik
+    - mungyeong_romaja
+    - mungyeong_pinyin
+  "engine/processors":
+    - ascii_composer
+    - lua_processor@*local_mungyeong_hangul_speller
+    - recognizer
+    - key_binder
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  "engine/translators":
+    - punct_translator
+    - reverse_lookup_translator@pinyin_lookup
+    - lua_translator@*mungyeong/mungyeong_translator
+  "recognizer/patterns/pinyin_lookup": "^P[a-z']*$"
+  pinyin_lookup:
+    dictionary: mungyeong_pinyin
+    prefix: P
+    tag: pinyin_lookup
+    tips: "〔拼音〕"
+    preedit_format:
+      - xform/^P//

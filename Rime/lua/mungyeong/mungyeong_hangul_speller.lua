@@ -153,11 +153,6 @@ function Top.func(key_event, env)
     local last_seg = context.composition:back()
     local input = context.input
 
-    -- 空输入时把大写 P 留给拼音反查；韩文音节里的 ㅖ（Shift+P）仍正常
-    if ch == "P" and input == "" and env.prefix == "" then
-        return kNoop
-    end
-
     -- Special: for moran_aux_filter
     if input then
 	if input:find("`") and ch:match("^[a-z]$") then

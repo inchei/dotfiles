@@ -5,12 +5,10 @@ Rime/kagiroi*
 !Rime/kagiroi_pinyin.schema.yaml
 !Rime/kagiroi_readings.dict.yaml
 !Rime/kagiroi_readings.schema.yaml
-!Rime/kagiroi.schema.yaml
+!Rime/kagiroi.custom.yaml
 Rime/lua/kagiroi/
 !Rime/lua/kagiroi/
 Rime/lua/kagiroi/*
-!Rime/lua/kagiroi/kagiroi_kana_speller.lua
-!Rime/lua/kagiroi/kagiroi_translator.lua
 Rime/opencc/kagiroi_*
 Zen/user.js
 *.userdb

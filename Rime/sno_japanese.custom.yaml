@@ -1,0 +1,2 @@
+patch:
+  "recognizer/patterns/translate_en2jp_lookup": "^E[a-z;/,.]*`?$"

@@ -117,7 +117,7 @@ recognizer:
   patterns:
     japanese_pinyin_lookup: "^P[a-z;/,.]*`?$"
     punct: "^/([0-9]+[a-z]*|[a-z]+)$"
-    translate_en2jp_lookup: "^E[a-z;/,.]*`?$"
+    translate_en2jp_lookup: "^T[a-z;/,.]*`?$"
 
 ##########################
 # filters

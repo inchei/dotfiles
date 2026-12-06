@@ -9,7 +9,7 @@ schema:
   dependencies:
     - mungyeong_dubeolsik
     - mungyeong_romaja
-    - mungyeong_pinyin
+    - mungyeong_reverse
     # - kagiroi
     # - moran
 
@@ -42,7 +42,6 @@ engine:
     - punct_translator
     # - reverse_lookup_translator@kagiroi # for kagiroi # for kagiroi revserse lookup
     # - reverse_lookup_translator@moran # for kagiroi # for moran revserse lookup
-    - reverse_lookup_translator@pinyin_lookup
     - lua_translator@*mungyeong/mungyeong_translator
   filters:
     - simplifier@meaning
@@ -106,22 +105,11 @@ moran:
   preedit_format:
     - xform/^C//
 
-pinyin_lookup:
-  dictionary: mungyeong_pinyin
-  prefix: "P"
-  tag: pinyin_lookup
-  tips: "〔拼音〕"
-  preedit_format:
-    - xform/^P//
-  # target 默认是 translator，即 mungyeong.extended，
-  # 注释里显示的韩文读音来自其导入的 mungyeong.hanja
-
 recognizer:
   import_preset: default
   patterns:
     kagiroi: '^(?:J|\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC)(?:\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC|[a-z\-;])*$'
     moran: "^C[a-z]*$"
-    pinyin_lookup: "^P[a-z']*$"
     mungyeong: '^(?:(?:\xEA[\xB0-\xBF]|\xEB[\x80-\xBF]|\xEC[\x80-\xBF]|\xED[\x80-\x9D])[\x80-\xBF]|\xED\x9E[\x80-\xA3]|\xE3\x84[\xB1-\xBF]|\xE3\x85[\x80-\xA3])(?:(?:(?:\xEA[\xB0-\xBF]|\xEB[\x80-\xBF]|\xEC[\x80-\xBF]|\xED[\x80-\x9D])[\x80-\xBF]|\xED\x9E[\x80-\xA3]|\xE3\x84[\xB1-\xBF]|\xE3\x85[\x80-\xA3])|[a-zA-Z])*$'
 
 key_binder:

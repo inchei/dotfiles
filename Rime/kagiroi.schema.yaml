@@ -13,8 +13,6 @@ schema:
     - kagiroi_ansikana
     - kagiroi_szromaji
     - kagiroi_matrix
-    - kagiroi_pinyin
-    - kagiroi_readings
     # - moran
     # - mungyeong
 
@@ -52,7 +50,6 @@ engine:
     - fallback_segmentor
   translators:
     - punct_translator
-    - reverse_lookup_translator@pinyin_lookup
     # - reverse_lookup_translator@mungyeong # for kagiroi # for mungyeong revserse lookup
     # - reverse_lookup_translator@moran # for kagiroi # for moran revserse lookup
     - table_translator@custom_phrase
@@ -89,7 +86,6 @@ punctuator:
 recognizer:
   import_preset: default
   patterns:
-    pinyin_lookup: "^P[a-z']*$"
     moran: "^C[a-z]*$"
     mungyeong: '^K(?:(?:(?:\xEA[\xB0-\xBF]|\xEB[\x80-\xBF]|\xEC[\x80-\xBF]|\xED[\x80-\x9D])[\x80-\xBF]|\xED\x9E[\x80-\xA3]|\xE3\x84[\xB1-\xBF]|\xE3\x85[\x80-\xA3])|[a-zA-Z])*$'
 
@@ -115,18 +111,6 @@ emoji:
 
 kagiroi_kanji:
   dictionary: kagiroi_kanji
-
-kagiroi_readings:
-  dictionary: kagiroi_readings
-
-pinyin_lookup:
-  dictionary: kagiroi_pinyin
-  target: kagiroi_readings
-  prefix: "P"
-  tag: pinyin_lookup
-  tips: "〔拼音→日语读音〕"
-  preedit_format:
-    - xform/^P//
 
 mungyeong:
   dictionary: mungyeong.extended

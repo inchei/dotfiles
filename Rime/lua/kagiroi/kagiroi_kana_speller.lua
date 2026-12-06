@@ -120,14 +120,6 @@ function Top.func(key_event, env)
     local context = env.engine.context
     local last_seg = context.composition:back()
     local input = context.input
-    -- At the beginning of a composition, reserve Shift+P for pinyin lookup.
-    if ch == "P" and input == "" and env.prefix == "" then
-        return kNoop
-    end
-    -- Pinyin lookup owns the entire composition, including trailing 'n'.
-    if input:sub(1, 1) == "P" then
-        return kNoop
-    end
     local remaining_alphabet = ""
     if last_seg then
         local seg_start = last_seg.start
