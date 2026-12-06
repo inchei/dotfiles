@@ -7,7 +7,7 @@ if ! command -v cygpath >/dev/null 2>&1; then
   echo 'Run bootstrap.sh in Git Bash; WSL setup is not configured yet.' >&2
   exit 1
 fi
-for tool in curl git uv; do
+for tool in curl tar; do
   command -v "$tool" >/dev/null 2>&1 || { echo "Missing $tool" >&2; exit 1; }
 done
 
@@ -40,8 +40,23 @@ elif [ -e "$rime_target" ]; then
   exit 1
 fi
 
-sh "$root/Rime/scripts/sync-rime-upstream.sh" all --apply
-uv run "$root/Rime/scripts/generate-rime-pinyin.py" --apply
+tmp_dir=$(mktemp -d)
+trap 'rm -rf -- "$tmp_dir"' EXIT HUP INT TERM
+archive=$tmp_dir/rime-config.tar.gz
+# The checkout already contains local configuration; retain it and any machine-local data.
+if curl -fLsS --retry 3 --max-time 120 \
+    'https://github.com/inchei/dotfiles/releases/download/nightly/rime-config.tar.gz' -o "$archive" &&
+    tar -tzf "$archive" >/dev/null &&
+    tar -xzf "$archive" --skip-old-files -C "$root"; then
+  echo 'Rime configuration installed from nightly release.'
+else
+  echo 'Rime release download or extraction failed; building locally.' >&2
+  for tool in git uv; do
+    command -v "$tool" >/dev/null 2>&1 || { echo "Missing $tool for local Rime build" >&2; exit 1; }
+  done
+  sh "$root/Rime/scripts/sync-rime-upstream.sh" all --apply
+  uv run "$root/Rime/scripts/generate-rime-pinyin.py" --apply
+fi
 link_file "$root/Rime" "$rime_target"
 
 link_file "$root/.gitconfig" "$home/.gitconfig"
@@ -66,8 +81,7 @@ if [ -z "$profile" ] && [ -d "$zen_root/Profiles" ]; then
 fi
 [ -n "$profile" ] || { echo 'Zen profile directory not found' >&2; exit 1; }
 
-tmp=$(mktemp)
-trap 'rm -f "$tmp"' EXIT HUP INT TERM
+tmp=$tmp_dir/user.js
 curl -fLsS --retry 3 --max-time 60 'https://raw.githubusercontent.com/yokoffing/Betterfox/main/user.js' -o "$tmp"
 [ "$(wc -c < "$tmp")" -ge 1000 ] || { echo 'Incomplete Betterfox download' >&2; exit 1; }
 cat "$tmp" "$root/Zen/user.part.js" > "$root/Zen/user.js"

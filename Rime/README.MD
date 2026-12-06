@@ -4,7 +4,7 @@
 
 同类项目：[rime-mkm](https://github.com/rimeinn/rime-mkm)，组合魔然、カギロイ和文鏡。
 
-预构建配置可在 [Releases](https://github.com/inchei/dotfiles/releases) 下载。
+预构建配置可在 [nightly Release](https://github.com/inchei/dotfiles/releases/tag/nightly) 下载。
 
 ## 输入功能
 

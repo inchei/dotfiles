@@ -1,4 +1,4 @@
-name: Release Rime configuration
+name: Nightly Rime build
 
 on:
   push:
@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: rime-release-${{ github.sha }}
+  group: rime-nightly
   cancel-in-progress: false
 
 jobs:
@@ -35,12 +35,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="rime-${GITHUB_SHA}"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" rime-config.tar.gz --clobber
+          notes="Built from ${GITHUB_SHA}. Extract rime-config.tar.gz into the parent of the Rime user data directory and redeploy."
+          if gh release view nightly >/dev/null 2>&1; then
+            gh release upload nightly rime-config.tar.gz --clobber
+            gh release edit nightly --title 'Nightly Rime build' --notes "$notes" --prerelease=false --latest
           else
-            gh release create "$tag" rime-config.tar.gz \
+            gh release create nightly rime-config.tar.gz \
               --target "$GITHUB_SHA" \
-              --title "Rime configuration ${GITHUB_SHA:0:12}" \
-              --notes "Rime directory assembled from pinned upstream refs in Rime/scripts/.env and generated lookup dictionaries. Extract rime-config.tar.gz into the parent of the Rime user data directory and redeploy."
+              --title 'Nightly Rime build' \
+              --notes "$notes" --latest
           fi
