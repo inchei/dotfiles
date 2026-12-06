@@ -1,20 +1,21 @@
-﻿#Persistent
-SetTitleMatchMode, 2
-DetectHiddenWindows, Off
+﻿#Requires AutoHotkey v2.0
+SetTitleMatchMode 2
+DetectHiddenWindows False
 
-SetTimer, CheckWindow, 1000
-return
+SetTimer CheckWindow, 1000
+Persistent
 
-CheckWindow:
-    WinGet, winList, List, ahk_class MozillaWindowClass
-    Loop % winList {
-        hWnd := winList%A_Index%
-        WinGetTitle, title, ahk_id %hWnd%
-        if (InStr(title, "开发者工具 —") || InStr(title, "浏览器工具箱")) {
-            WinGet, ExStyle, ExStyle, ahk_id %hWnd%
-            if !(ExStyle & 0x8) {
-                WinSet, AlwaysOnTop, On, ahk_id %hWnd%
-            }
+CheckWindow()
+{
+    winList := WinGetList("ahk_class MozillaWindowClass")
+    for hWnd in winList
+    {
+        title := WinGetTitle("ahk_id " hWnd)
+        if (InStr(title, "开发者工具 —") || InStr(title, "浏览器工具箱"))
+        {
+            ExStyle := WinGetExStyle("ahk_id " hWnd)
+            if !(ExStyle & 0x8)
+                WinSetAlwaysOnTop(true, "ahk_id " hWnd)
         }
     }
-return
+}
