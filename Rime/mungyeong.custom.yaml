@@ -19,6 +19,8 @@ patch:
     - reverse_lookup_translator@pinyin_lookup
     - lua_translator@*mungyeong/mungyeong_translator
   "recognizer/patterns/pinyin_lookup": "^P[a-z']*$"
+  # Upstream uppercase pattern captures Pshi- before key_binder can use - to page back.
+  "recognizer/patterns/uppercase": "(?!P[a-z']+-)[A-Z][-_+.'0-9A-Za-z]*$"
   pinyin_lookup:
     dictionary: mungyeong_pinyin
     prefix: P
