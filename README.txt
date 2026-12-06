@@ -1,7 +1,5 @@
 dotfiles
 ├─.gitconfig
-├─stylus.json
-├─violentmonkey.zip
 ├─autohotkey
 │  ├─Brightness.ahk
 │  │  └─CapsLock + 鼠標滾輪控制屏幕亮度
