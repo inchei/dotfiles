@@ -19,6 +19,7 @@ patch:
     - table_translator@custom_phrase
     - lua_translator@*local_kagiroi_translator
   "engine/filters/@before 0": lua_filter@*local_pinyin_select_filter
+  "emoji/excluded_types": [reverse_lookup]
   "recognizer/patterns/pinyin_lookup": "^P[a-z']*$"
   # Upstream uppercase pattern captures Pshi- before key_binder can use - to page back.
   "recognizer/patterns/uppercase": "(?!P[a-z']+-)[A-Z][-_+.'0-9A-Za-z]*$"
