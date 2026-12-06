@@ -6,6 +6,7 @@ patch:
     - mungyeong_romaja
     - mungyeong_pinyin
   "engine/processors":
+    - lua_processor@*local_pinyin_select_character
     - ascii_composer
     - lua_processor@*local_mungyeong_hangul_speller
     - recognizer
@@ -18,6 +19,7 @@ patch:
     - punct_translator
     - reverse_lookup_translator@pinyin_lookup
     - lua_translator@*mungyeong/mungyeong_translator
+  "engine/filters/@before 0": lua_filter@*local_pinyin_select_filter
   "recognizer/patterns/pinyin_lookup": "^P[a-z']*$"
   # Upstream uppercase pattern captures Pshi- before key_binder can use - to page back.
   "recognizer/patterns/uppercase": "(?!P[a-z']+-)[A-Z][-_+.'0-9A-Za-z]*$"

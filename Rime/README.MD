@@ -19,6 +19,8 @@
 | カギロイ | `P` 加拼音反查日语读音；输入时 `Ctrl+U` 平假名、`Ctrl+I` 片假名、`Ctrl+O` 半角片假名；有候选菜单时 `Ctrl+Q` 切 Emoji。 |
 | 文鏡 | `P` 加拼音反查韩语汉字；输入时 `Ctrl+M` 切汉字候选、`Ctrl+S` 切释义注释；选词后自动加空格。 |
 
+在カギロイ和文鏡的 `P` 反查中，选中多字候选后按 `[` / `]`，可取该词的首字／末字继续反查，不会直接上屏。例如 `Pshiqing` 选中「事情」后按 `[`，会转到 `Pshi` 并只显示「事」的反查候选，以查看该字自己的读音。
+
 文鏡的「한」方案图标由 `mungyeong.ico` 提供。需要重新生成时，运行 `uv run Rime/scripts/generate-mungyeong-icon.py`；脚本会读取现有的日语图标 `kagiroi.ico` 作为边框模板，不需要更新日语图标。默认使用 Windows 的 Malgun Gothic Bold，其他环境可通过 `--font` 指定韩文字体。
 
 白霜默认输出简体；香港繁体使用 OpenCC `s2hk.json`，台湾繁体使用 `s2tw.json`（台湾字形，不包含 `s2twp.json` 的台湾词汇转换）。候选不显示用户词典的 `*` 或整句联想的 `∞` 标记。
