@@ -1,4 +1,5 @@
 patch:
+  "schema/icon": mungyeong.ico
   # Upstream lists mungyeong_reverse, which is not shipped in its recipe.
   "schema/dependencies":
     - mungyeong_dubeolsik
