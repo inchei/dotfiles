@@ -23,7 +23,9 @@ patch:
     save_options:  # 开关记忆，从方案选单（而非快捷键）切换时会记住的选项，需要记忆的开关不能设定 reset
       - full_shape
       - ascii_punct
-      - traditionalization
+      - zh_hk
+      - zh_tw
+      - zh_simp
       - emoji
     fold_options: true            # 呼出时是否折叠，多方案时建议折叠 true ，一个方案建议展开 false
     abbreviate_options: true      # 折叠时是否缩写选项
@@ -52,8 +54,6 @@ patch:
   key_binder/select_last_character: "bracketright"
   # 快捷键
   key_binder/bindings:
-    # 简繁切换
-    - {when: always, accept: "Control+Shift+F", toggle: traditionalization}
     # 切换中英文标点
     - {when: always, accept: "Control+period", toggle: ascii_punct}
 

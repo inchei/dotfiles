@@ -1,5 +1,23 @@
 # 本地置顶候选偏好；不覆盖上游方案的其余配置。
 patch:
+  # Default to Simplified; Hong Kong and Taiwan Traditional are also available.
+  "switches/@2":
+    options: [zh_hk, zh_tw, zh_simp]
+    states: [港繁, 台繁, 简]
+    reset: 2
+  "engine/processors/@before 1": lua_processor@*local_hk_toggle
+  "engine/filters/@8": simplifier@traditionalize_hk
+  "engine/filters/@after 8": simplifier@traditionalize_tw
+  traditionalize_hk:
+    option_name: zh_hk
+    opencc_config: s2hk.json
+    tips: none
+    tags: [abc, number, gregorian_to_lunar]
+  traditionalize_tw:
+    option_name: zh_tw
+    opencc_config: s2tw.json
+    tips: none
+    tags: [abc, number, gregorian_to_lunar]
   pin_cand_filter:
     - q	去 千
     - w	我 万 往
