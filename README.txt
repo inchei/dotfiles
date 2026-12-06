@@ -1,7 +1,7 @@
 dotfiles
 ├─.gitconfig
-├─bootstrap.ps1
-│  └─符號連結配置、下載 Betterfox 並安裝到 Zen profile
+├─bootstrap.sh
+│  └─Git Bash 引導：同步 Rime、配置符號連結、安裝 Betterfox 到 Zen profile
 ├─autohotkey
 │  ├─Brightness.ahk
 │  │  └─CapsLock + 鼠標滾輪控制屏幕亮度
@@ -28,7 +28,8 @@ dotfiles
 │  │  ├─v 特殊符號
 │  │  ├─uU 拼字
 │  │  └─[] 選字
-│  └─rime-japanese Ctrl+Shift+J
+│  ├─カギロイ Ctrl+Shift+J
+│  └─文鏡 Ctrl+Shift+K
 └─Zen
    ├─user.part.js
    │  └─附加到 Betterfox user.js 的自定義 prefs

@@ -1,9 +1,14 @@
 Rime/build
 Rime/sync
+# 上游和可再生成的词典由 Rime/scripts/ 获取；本地定制词典仍纳入 Git。
+Rime/cn_dicts/*.dict.yaml
+!Rime/cn_dicts/cn_medicine_list_tiny.dict.yaml
+Rime/en_dicts/*.dict.yaml
+Rime/melt_eng.dict.yaml
+Rime/radical_pinyin.dict.yaml
+Rime/mungyeong*.dict.yaml
 Rime/kagiroi*
-!Rime/kagiroi_pinyin.dict.yaml
 !Rime/kagiroi_pinyin.schema.yaml
-!Rime/kagiroi_readings.dict.yaml
 !Rime/kagiroi_readings.schema.yaml
 !Rime/kagiroi.custom.yaml
 Rime/lua/kagiroi/
