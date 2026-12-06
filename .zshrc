@@ -81,6 +81,14 @@ wclip() {
 set -o noclobber
 set -o autocd
 
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+
 # fnm
 FNM_NODE_DIST_MIRROR="https://mirrors.tuna.tsinghua.edu.cn/nodejs-release/"
 FNM_PATH="/home/ooo/.local/share/fnm"
@@ -116,3 +124,6 @@ export UV_PYTHON_INSTALL_MIRROR="https://cnb.cool/astral-sh/python-build-standal
 
 # Added by uv-installer: use CNB astral mirror
 export UV_ASTRAL_MIRROR_URL="https://cnrio.cn/"
+
+# Readable color for dict
+export LS_COLORS="${LS_COLORS}:ow=01;34"
