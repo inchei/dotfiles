@@ -1,0 +1,12 @@
+schema:
+  schema_id: kagiroi_pinyin
+  name: カギロイ拼音(僞方案)
+  version: '20261206'
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  delimiter: " '"
+
+translator:
+  dictionary: kagiroi_pinyin
+__include: kagiroi:/preset_for_layout

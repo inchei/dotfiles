@@ -1,0 +1,13 @@
+schema:
+  schema_id: kagiroi_readings
+  name: カギロイ读音(僞方案)
+  version: '20261206'
+
+speller:
+  __include: kagiroi:/alphabet/hira
+
+translator:
+  dictionary: kagiroi_readings
+  enable_user_dict: false
+  enable_sentence: false
+  enable_completion: false

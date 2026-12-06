@@ -8,8 +8,8 @@ patch:
   "menu/page_size": 5
   schema_list:
     - {schema: rime_ice}
-    - {schema: sno_japanese}
-    - {schema: japanese}
+    - {schema: mungyeong}
+    - {schema: kagiroi}
 
   # 方案选单相关
   switcher:
@@ -79,8 +79,9 @@ patch:
     # 切换方案
     - { when: always, accept: ISO_Left_Tab, select: .next }
     - { when: always, accept: Shift+Tab, select: .next }
-    - { when: always, accept: Control+Shift+J, select: japanese }
+    - { when: always, accept: Control+Shift+J, select: kagiroi }
     - { when: always, accept: Control+Shift+I, select: rime_ice }
+    - { when: always, accept: Control+Shift+K, select: mungyeong }
 
     # paging_with_minus_equal: 翻页：- =
     - { when: has_menu, accept: minus, send: Page_Up }

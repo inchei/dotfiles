@@ -1,0 +1,12 @@
+schema:
+  schema_id: mungyeong_pinyin
+  name: 文鏡拼音(僞方案)
+  version: '20261206'
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  delimiter: " '"
+
+translator:
+  dictionary: mungyeong_pinyin
+__include: mungyeong:/preset_for_layout
