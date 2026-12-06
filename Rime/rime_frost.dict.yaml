@@ -5,14 +5,14 @@
 name: rime_frost
 version: "2023-11-13"
 import_tables:
-  - cn_dicts_frost/8105     # 字表
-  - cn_dicts_frost/41448  # 大字表（按需启用）
-  - cn_dicts_frost/GB18030-2022  # GB18030-2022（按需启用）
-  - cn_dicts_frost/base     # 基础词库
-  - cn_dicts_frost/ext      # 扩展词库
-  # - cn_dicts_frost/tencent  # 腾讯词向量（大词库，部署时间较长）
-  - cn_dicts_frost/others   # 一些杂项
-  - cn_dicts_frost/corrections # 错音错字提示
+  - cn_dicts/8105     # 字表
+  - cn_dicts/41448  # 大字表（按需启用）
+  - cn_dicts/GB18030-2022  # GB18030-2022（按需启用）
+  - cn_dicts/base     # 基础词库
+  - cn_dicts/ext      # 扩展词库
+  # - cn_dicts/tencent  # 腾讯词向量（大词库，部署时间较长）
+  - cn_dicts/others   # 一些杂项
+  - cn_dicts/corrections # 错音错字提示；上游 corrector.lua 从此路径读取
 
   - cn_dicts/cn_anatomy
   - cn_dicts/cn_medicine_list_tiny

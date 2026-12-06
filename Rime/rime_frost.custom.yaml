@@ -5,6 +5,8 @@ patch:
     options: [zh_hk, zh_tw, zh_simp]
     states: [港繁, 台繁, 简]
     reset: 2
+  "switches/@4/reset": 1  # 默认开启 Emoji 和 others.txt 映射
+  "emoji/opencc_config": emoji_local.json
   "engine/processors/@before 1": lua_processor@*local_hk_toggle
   # 仅移除 is_in_user_dict 过滤器：不改变用户词典或整句候选本身。
   # 保持原有顺序：港繁在 mars 前，台繁在 uniquifier 前。

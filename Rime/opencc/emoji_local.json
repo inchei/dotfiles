@@ -1,0 +1,24 @@
+{
+  "name": "Chinese to Emoji and local mappings",
+  "segmentation": {
+    "type": "mmseg",
+    "dict": {
+      "type": "group",
+      "dicts": [
+        { "type": "text", "file": "emoji.txt" },
+        { "type": "text", "file": "others.txt" }
+      ]
+    }
+  },
+  "conversion_chain": [
+    {
+      "dict": {
+        "type": "group",
+        "dicts": [
+          { "type": "text", "file": "emoji.txt" },
+          { "type": "text", "file": "others.txt" }
+        ]
+      }
+    }
+  ]
+}
