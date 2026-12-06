@@ -27,6 +27,7 @@ patch:
     - simplifier@mars
     - simplifier@traditionalize_tw
     - uniquifier
+  "corrector": "〔{comment}〕"
   traditionalize_hk:
     option_name: zh_hk
     opencc_config: s2hk.json

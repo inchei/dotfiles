@@ -26,6 +26,8 @@ patch:
   pinyin_lookup:
     dictionary: kagiroi_pinyin
     target: kagiroi_readings
+    comment_format:
+      - xform/^(.+)$/〔$1〕/
     prefix: P
     tag: pinyin_lookup
     tips: "〔拼音→日语读音〕"
