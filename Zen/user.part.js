@@ -1,5 +1,4 @@
 user_pref("browser.urlbar.autoFill", false);
-user_pref("widget.non-native-theme.scrollbar.style", 2);
 user_pref("browser.tabs.closeWindowWithLastTab", false);
 user_pref("font.name-list.emoji", "Noto Color Emoji, Twemoji Mozilla")
 /* Allow addons to work on addons.mozilla.org and support.mozilla.org */

@@ -1,17 +1,19 @@
 dotfiles
 ├─.gitconfig
+├─bootstrap.ps1
+│  └─符號連結配置、下載 Betterfox 並安裝到 Zen profile
 ├─autohotkey
 │  ├─Brightness.ahk
 │  │  └─CapsLock + 鼠標滾輪控制屏幕亮度
 │  ├─DevtoolsTop.ahk
-│  │  └─自動置頂 Firefox devtools 窗口
+│  │  └─自動置頂 Zen (Firefox) devtools 窗口
 │  ├─Misc.ahk
 │  │  └─Win + C 清空回收站
 │  ├─SetTransparency.ahk
 │  │  ├─Shift + 鼠標滾輪 窗口透明度漸變
 │  │  └─Shift + 鼠標中鍵 透明度為100%
 │  └─VolumeSetter.ahk
-│  │  └─任務欄滾動鼠標調整音量
+│     └─任務欄滾動鼠標調整音量
 ├─bat
 │  ├─dc.bat
 │  │  └─分別批量解壓縮至同名文件夾
@@ -27,5 +29,9 @@ dotfiles
 │  │  ├─uU 拼字
 │  │  └─[] 選字
 │  └─rime-japanese Ctrl+Shift+J
-└─vscode
-    └─settings.json
+└─Zen
+   ├─user.part.js
+   │  └─附加到 Betterfox user.js 的自定義 prefs
+   └─chrome
+      ├─userChrome.css
+      └─userContent.css

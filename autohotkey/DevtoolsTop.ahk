@@ -11,7 +11,8 @@ CheckWindow()
     for hWnd in winList
     {
         title := WinGetTitle("ahk_id " hWnd)
-        if (InStr(title, "开发者工具 —") || InStr(title, "浏览器工具箱"))
+        if (InStr(title, "开发者工具 —") || InStr(title, "浏览器工具箱")
+            || InStr(title, "Developer Tools —") || InStr(title, "Browser Toolbox"))
         {
             ExStyle := WinGetExStyle("ahk_id " hWnd)
             if !(ExStyle & 0x8)
