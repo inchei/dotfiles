@@ -1,5 +1,4 @@
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519
+eval "$(keychain add --eval ~/.ssh/id_ed25519)"
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -43,6 +42,10 @@ alias vi="vim"
 alias py="python"
 alias cat="bat --style plain"
 alias grep="grep --color=auto -P"
+
+cdf() {
+  cd "$(fd -t d "$@" | fzf)"
+}
 
 wclip() {
   local f=${1:-} raw conv
