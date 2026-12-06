@@ -1,0 +1,46 @@
+name: Release Rime configuration
+
+on:
+  push:
+    paths:
+      - Rime/**
+      - '!Rime/README.MD'
+      - '!Rime/LICENSE'
+      - '!Rime/.gitignore'
+      - .github/workflows/release-rime.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rime-release-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install font for Korean icon
+        run: sudo apt-get update && sudo apt-get install -y fonts-nanum
+      - name: Assemble Rime directory
+        run: |
+          sh Rime/scripts/sync-rime-upstream.sh all --apply
+          uv run Rime/scripts/generate-rime-pinyin.py --apply
+          uv run Rime/scripts/generate-mungyeong-icon.py
+          tar -czf rime-config.tar.gz --exclude='__pycache__' --exclude='*.pyc' --exclude='*.userdb' --exclude='.gitignore' Rime
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="rime-${GITHUB_SHA}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" rime-config.tar.gz --clobber
+          else
+            gh release create "$tag" rime-config.tar.gz \
+              --target "$GITHUB_SHA" \
+              --title "Rime configuration ${GITHUB_SHA:0:12}" \
+              --notes "Rime directory assembled from pinned upstream refs in Rime/scripts/.env and generated lookup dictionaries. Extract rime-config.tar.gz into the parent of the Rime user data directory and redeploy."
+          fi

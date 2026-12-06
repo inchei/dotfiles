@@ -1,0 +1,28 @@
+# 默认忽略上游下载及生成文件；只跟踪本地配置。
+# 新增本地文件时须在相应类别下放行。
+/*
+!/.gitignore
+!/LICENSE
+!/README.MD
+!/*.custom.yaml
+!/custom_phrase.txt
+!/rime_frost.dict.yaml
+!/kagiroi_pinyin.schema.yaml
+!/kagiroi_readings.schema.yaml
+!/mungyeong.ico
+!/mungyeong_pinyin.schema.yaml
+
+!/cn_dicts/
+/cn_dicts/*
+!/cn_dicts/cn_anatomy.dict.yaml
+!/cn_dicts/cn_medicine_list_tiny.dict.yaml
+
+!/lua/
+/lua/*
+!/lua/local_*.lua
+
+!/opencc/
+/opencc/*
+!/opencc/emoji_local.json
+
+!/scripts/

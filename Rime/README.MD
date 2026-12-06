@@ -1,8 +1,14 @@
-# Rime 词典更新
+# rime-fkm
+
+组合 [白霜拼音（Rime Frost）](https://github.com/gaboolic/rime-frost)、[カギロイ（Kagiroi）](https://github.com/rimeinn/rime-kagiroi) 和 [文鏡（Mungyeong）](https://github.com/rimeinn/rime-mungyeong) 三个方案，分别用于中文、日语和韩语输入，并加入本地偏好与拼音反查。
+
+同类项目：[rime-mkm](https://github.com/rimeinn/rime-mkm)，组合魔然、カギロイ和文鏡。
+
+预构建配置可在 [Releases](https://github.com/inchei/dotfiles/releases) 下载。
 
 ## 输入功能
 
-当前启用白霜拼音（Rime Frost）、カギロイ（日语）和文鏡（韩语）；用 `Ctrl+Shift+I/J/K` 分别切换，`Ctrl+Shift+C` 打开方案选单。
+用 `Ctrl+Shift+I/J/K` 分别切换白霜、カギロイ和文鏡；`Ctrl+Shift+C` 打开方案选单。
 
 | 方案 | 功能与用法 |
 | --- | --- |
@@ -17,11 +23,9 @@
 
 白霜默认输出简体；香港繁体使用 OpenCC `s2hk.json`，台湾繁体使用 `s2tw.json`（台湾字形，不包含 `s2twp.json` 的台湾词汇转换）。候选不显示用户词典的 `*` 或整句联想的 `∞` 标记。
 
-## 更新词典
-
-在仓库根目录运行。需要 `curl`、`tar`、`git` 和 `uv`。
-
 ## 同步上游
+
+在仓库根目录运行，需要 `curl`、`tar`、`git` 和 `uv`。
 
 ```sh
 sh Rime/scripts/sync-rime-upstream.sh all             # 预览，不修改文件
@@ -30,7 +34,7 @@ sh Rime/scripts/sync-rime-upstream.sh all --apply     # 下载全部词典
 
 可将 `all` 换成 `frost`、`kagiroi` 或 `mungyeong`，只同步指定来源。预览不会修改文件；应用时如需覆盖现有文件会逐项询问 `[y/N]`，非交互运行则跳过覆盖。
 
-同步来源：[白霜拼音](https://github.com/gaboolic/rime-frost)、[カギロイ](https://github.com/rimeinn/rime-kagiroi)、[文鏡](https://github.com/rimeinn/rime-mungyeong)。`cn_dicts/cn_anatomy.dict.yaml` 和 `cn_dicts/cn_medicine_list_tiny.dict.yaml` 作为本地文件维护，不参与上游同步；原始来源为 [rime_clinic](https://github.com/Chengxcy/rime_clinic) 和 [whitewatercn/rime_clinic](https://github.com/whitewatercn/rime_clinic)，后者的精简词表注明由[搜狗词库](https://pinyin.sogou.com/dict/detail/index/20666)转换。
+`cn_dicts/cn_anatomy.dict.yaml` 和 `cn_dicts/cn_medicine_list_tiny.dict.yaml` 作为本地文件维护，不参与上游同步；原始来源为 [rime_clinic](https://github.com/Chengxcy/rime_clinic) 和 [whitewatercn/rime_clinic](https://github.com/whitewatercn/rime_clinic)，后者的精简词表注明由[搜狗词库](https://pinyin.sogou.com/dict/detail/index/20666)转换。
 各来源的提交固定在 `scripts/.env`；需要更新上游时先修改对应的 `*_REF`，再预览和应用同步。
 
 ## 生成日韩拼音反查
@@ -44,6 +48,6 @@ uv run Rime/scripts/generate-rime-pinyin.py --apply   # 写入生成的词典
 
 脚本以 Rime 官方拼音词典、OpenCC 字形映射及已同步的日韩词典生成反查词典。
 
-生成来源：[Rime 官方简体拼音](https://github.com/rime/rime-pinyin-simp)、[OpenCC](https://github.com/BYVoid/OpenCC)，以及上述カギロイ和文鏡词典。
+拼音与字形映射还分别来自 [Rime 官方简体拼音](https://github.com/rime/rime-pinyin-simp) 和 [OpenCC](https://github.com/BYVoid/OpenCC)。
 
 更新后手动部署 Rime。
