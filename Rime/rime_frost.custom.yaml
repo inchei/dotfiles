@@ -6,8 +6,37 @@ patch:
     states: [港繁, 台繁, 简]
     reset: 2
   "switches/@4/reset": 1  # 默认开启 Emoji 和 others.txt 映射
+  "radical_lookup/prefix": "uU"
+  "recognizer/patterns/radical_lookup": "^uU[a-z]+$"
   "emoji/opencc_config": emoji_local.json
   "engine/processors/@before 1": lua_processor@*local_hk_toggle
+  # 临时输入日语／韩语：ok / om 前缀（仿 rime-mkm）。
+  # 处理器放在 recognizer 之前，与上游 kagiroi/mungyeong 的挂载方式一致。
+  "schema/dependencies/+":
+    - kagiroi
+    - mungyeong
+  "engine/processors/@before 4": lua_processor@*kagiroi/kagiroi_kana_speller
+  "engine/processors/@before 5": lua_processor@*local_mungyeong_temp_speller
+  "engine/segmentors/@before 4": affix_segmentor@kagiroi
+  "engine/segmentors/@before 6": affix_segmentor@mungyeong
+  "engine/translators/+":
+    - lua_translator@*kagiroi/kagiroi_translator
+    - lua_translator@*mungyeong/mungyeong_translator
+  "recognizer/patterns/kagiroi": '^(?:ok|\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC)(?:\xE3\x81[\x81-\xBF]|\xE3\x82[\x80-\x9F]|\xE3\x83\xBC|[a-z\-;])*$'
+  "recognizer/patterns/mungyeong": '^(?:om|(?:\xEA[\xB0-\xBF]|\xEB[\x80-\xBF]|\xEC[\x80-\xBF]|\xED[\x80-\x9D])[\x80-\xBF]|\xED\x9E[\x80-\xA3]|\xE3\x84[\xB1-\xBF]|\xE3\x85[\x80-\xA3])(?:(?:(?:\xEA[\xB0-\xBF]|\xEB[\x80-\xBF]|\xEC[\x80-\xBF]|\xED[\x80-\x9D])[\x80-\xBF]|\xED\x9E[\x80-\xA3]|\xE3\x84[\xB1-\xBF]|\xE3\x85[\x80-\xA3])|[a-zA-Z])*$'
+  kagiroi:
+    prefix: ok
+    tips: 〔カギロイ〕
+    tag: kagiroi
+    layout: romaji
+    speller:
+      __include: kagiroi:/alphabet/3_dan
+  mungyeong:
+    prefix: om
+    tips: 〔문경〕
+    tag: mungyeong
+    layout: dubeolsik
+    auto_space: false
   # 仅移除 is_in_user_dict 过滤器：不改变用户词典或整句候选本身。
   # 保持原有顺序：港繁在 mars 前，台繁在 uniquifier 前。
   "engine/filters":
